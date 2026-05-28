@@ -3,6 +3,12 @@
 **Project Vision:** To evolve the Buyer/Purchasing function from a reactive, manual bottleneck into a **Predictive, Autonomous, and Governed Operational Intelligence Hub.**
 
 ---
+<img width="814" height="937" alt="image" src="https://github.com/user-attachments/assets/258d3c6b-34ef-49ef-bfa5-bad84203de08" />
+
+<img width="1111" height="578" alt="image" src="https://github.com/user-attachments/assets/bb758c76-c457-4c07-a80d-3df24b7e7d1b" />
+
+
+
 
 ## 🎯 The Core Problem Solved
 Traditional procurement relies on historical averages, manual data juggling, and subjective judgment. This leads to:
