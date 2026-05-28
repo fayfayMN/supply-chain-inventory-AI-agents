@@ -19,13 +19,13 @@ Traditional procurement relies on historical averages, manual data juggling, and
 We have structured the solution into four interdependent layers to ensure enterprise-grade reliability:
 
 1.  **AI Layer (Prediction):**
-    *   **Focus:** Moving beyond simple trending. Uses ML (Prophet, Prophet, XGBoost) on internal (Sales, BOM, Lead Time) and external (Weather, Inflation, etc.) data streams.
+    *   **Focus:** Moving beyond simple trending. Uses ML (Prophet, XGBoost) on internal (Sales, BOM, Lead Time) and external (Weather, Inflation, etc.) data streams.
     *   **Output Example:** Instead of "Forecast = 12,000 units," the output is a **Probabilistic Range** with clear Risk Scoring (Stockout Risk: 32%, Overstock Risk: 14%).
 2.  **Governance Layer (Control):**
     *   **Mechanism:** The `ExceptionGateway_StateMachine_v1.md` enforces the flow.
     *   **Function:** It determines the next step based on the calculated risk score (CRS).
     *   **Key Enhancement:** It introduces **Compensation Logic** (the Saga Pattern). If the ERP call fails, it automatically attempts to roll back any partial changes and reverts to a safe, known state (`APPROVED`).
-3.  **Governance Layer (Control):**
+3.  **Authorization Layer (Approval):**
     *   **Mechanism:** The `ExceptionGateway_ApprovalMatrix_v1.md`.
     *   **Function:** Defines clear escalation paths based on **Impact** (e.g., if CRS > 75, it requires Executive Council sign-off). This prevents unreviewed, high-impact spending.
 4.  **Audit Layer (Accountability):**
