@@ -3,7 +3,7 @@
 # This script demonstrates the full End-to-End Governance Loop, including compensation logic.
 
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 
 # --- Imports (These must be available in the same directory) ---
 from system_core.state_machine import ExceptionGatewayMachine, State
@@ -22,7 +22,7 @@ def setup_simulation_environment():
     initial_context = {
         "transaction_ref_id": str(uuid.uuid4())[:8],
         "source_trigger": "Manual Simulation Start",
-        "timestamp_utc": datetime.utcnow().isoformat()
+        "timestamp_utc": datetime.now(timezone.utc).isoformat()
     }
     gateway_machine = ExceptionGatewayMachine(initial_context)
     
@@ -73,7 +73,7 @@ def simulate_successful_flow(machine: ExceptionGatewayMachine):
     # FINAL AUDIT LOG
     final_event_details = {
         "EventID": str(uuid.uuid4()),
-        "Timestamp": datetime.utcnow().isoformat(),
+        "Timestamp": datetime.now(timezone.utc).isoformat(),
         "TransactionRefID": machine.context['transaction_ref_id'],
         "SystemModelVersion": "v1.0.0_GOVERNANCE_FINAL",
         "InitiatingUser": "SYSTEM_RUNNER",
@@ -111,7 +111,7 @@ def simulate_compensation_failure(machine: ExceptionGatewayMachine):
     # 4. Final Audit Log
     final_event_details = {
         "EventID": str(uuid.uuid4()),
-        "Timestamp": datetime.utcnow().isoformat(),
+        "Timestamp": datetime.now(timezone.utc).isoformat(),
         "TransactionRefID": machine.context['transaction_ref_id'],
         "SystemModelVersion": "v1.0.0_GOVERNANCE_FINAL",
         "InitiatingUser": "SYSTEM_RUNNER",
@@ -126,7 +126,7 @@ if __name__ == "__main__":
     try:
         # === 1. TEST THE SUCCESS PATH ===
         machine_success = setup_simulation_environment()
-        run_end_to_end_simulation(machine_success)
+        simulate_successful_flow(machine_success)
 
         print("\n\n" + "="*20 + " STAGE 1 COMPLETE: SUCCESS PATH TESTED " + "="*20)
         

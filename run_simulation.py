@@ -2,7 +2,7 @@
 
 import os
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 # Import all necessary components from the system_core directory
 from system_core.state_machine import ExceptionGatewayMachine, State
 from system_core.mock_services import CRS_Engine, AuditLogger
@@ -24,7 +24,7 @@ def setup_simulation_environment():
     initial_context = {
         "transaction_ref_id": str(uuid.uuid4())[:8], # Short unique ID for tracing
         "source_trigger": "Manual Simulation Start",
-        "timestamp_utc": datetime.utcnow().isoformat()
+        "timestamp_utc": datetime.now(timezone.utc).isoformat()
     }
     gateway_machine = ExceptionGatewayMachine(initial_context)
     
@@ -101,7 +101,7 @@ def run_end_to_end_simulation(machine: ExceptionGatewayMachine):
     # The final call logs the entire sequence
     final_event_details = {
         "EventID": str(uuid.uuid4()),
-        "Timestamp": datetime.utcnow().isoformat(),
+        "Timestamp": datetime.now(timezone.utc).isoformat(),
         "TransactionRefID": machine.context['transaction_ref_id'],
         "SystemModelVersion": "v1.0.0_GOVERNANCE_FINAL",
         "InitiatingUser": "SYSTEM_RUNNER",
